@@ -681,7 +681,6 @@ export default function Home() {
             {/* Navigation */}
             <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
                 <div className="nav-container">
-                    <a href="#" className="nav-logo">M.EA</a>
                     
                     {/* Desktop Menu */}
                     <ul className="nav-links">
@@ -1338,7 +1337,6 @@ export default function Home() {
                             color: 'var(--color-text-muted)',
                             fontSize: 'var(--font-size-sm)'
                         }}>
-                            © 2024 Mehdi El Abed. Tous droits réservés.
                         </p>
                     </div>
                 </footer>
