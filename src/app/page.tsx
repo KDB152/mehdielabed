@@ -3,15 +3,14 @@
 import React, { useEffect, useState } from 'react';
 
 export default function Home() {
-    const [scrolled, setScrolled] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
-    const [mounted, setMounted] = useState(false);
+    const [scrolled, setScrolled] = useState<boolean>(false);
+    const [activeSection, setActiveSection] = useState<string>('hero');
+    const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
             
-            // Détection de la section active
             const sections = ['hero', 'about', 'experience', 'projects', 'skills', 'education', 'contact'];
             const current = sections.find(section => {
                 const element = document.getElementById(section);
@@ -157,6 +156,64 @@ export default function Home() {
                 .nav-link:hover::after,
                 .nav-link.active::after {
                     width: 100%;
+                }
+
+                .mobile-menu-btn {
+                    display: none;
+                    flex-direction: column;
+                    gap: 4px;
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    padding: 8px;
+                }
+
+                .mobile-menu-btn span {
+                    width: 24px;
+                    height: 2px;
+                    background: var(--color-text-primary);
+                    transition: all 0.3s ease;
+                }
+
+                .mobile-nav {
+                    display: none;
+                    position: fixed;
+                    top: 70px;
+                    left: 0;
+                    right: 0;
+                    background: rgba(10, 1, 24, 0.98);
+                    backdrop-filter: blur(20px);
+                    border-bottom: 1px solid rgba(124, 58, 237, 0.2);
+                    padding: 1rem 0;
+                    z-index: 999;
+                }
+
+                .mobile-nav.active {
+                    display: block;
+                    animation: slideDown 0.3s ease;
+                }
+
+                .mobile-nav-links {
+                    display: flex;
+                    flex-direction: column;
+                    list-style: none;
+                    padding: 0 2rem;
+                }
+
+                .mobile-nav-links .nav-link {
+                    padding: 1rem 0;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                }
+
+                @keyframes slideDown {
+                    from {
+                        opacity: 0;
+                        transform: translateY(-20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
                 }
 
                 .container {
@@ -503,13 +560,47 @@ export default function Home() {
                     }
                 }
 
+                @media (max-width: 1024px) {
+                    .container {
+                        padding: 0 1.5rem;
+                    }
+
+                    h1 {
+                        font-size: clamp(2rem, 6vw, 4rem);
+                    }
+
+                    .section-title {
+                        font-size: var(--font-size-3xl);
+                    }
+                }
+
                 @media (max-width: 768px) {
                     .nav-links {
                         display: none;
                     }
 
+                    .mobile-menu-btn {
+                        display: flex;
+                    }
+
+                    .container {
+                        padding: 0 1rem;
+                    }
+
                     .section-title {
-                        font-size: var(--font-size-3xl);
+                        font-size: var(--font-size-2xl);
+                    }
+
+                    h1 {
+                        font-size: clamp(1.75rem, 8vw, 3rem);
+                    }
+
+                    h2 {
+                        font-size: var(--font-size-xl);
+                    }
+
+                    section {
+                        padding: var(--space-2xl) 0;
                     }
 
                     .grid-2,
@@ -520,6 +611,70 @@ export default function Home() {
                     .timeline::before {
                         left: 0;
                     }
+
+                    .timeline-item {
+                        padding-left: var(--space-xl);
+                    }
+
+                    .card {
+                        padding: var(--space-lg);
+                    }
+
+                    .btn {
+                        padding: 0.75rem 1.5rem;
+                        font-size: var(--font-size-sm);
+                    }
+
+                    .bg-glow {
+                        width: 300px !important;
+                        height: 300px !important;
+                    }
+
+                    .project-card-image {
+                        height: 180px;
+                    }
+
+                    .project-card-image img {
+                        width: 100px !important;
+                        height: 100px !important;
+                    }
+                }
+
+                @media (max-width: 480px) {
+                    .nav-container {
+                        padding: 0 1rem;
+                    }
+
+                    .section-header {
+                        margin-bottom: var(--space-2xl);
+                    }
+
+                    .section-title {
+                        font-size: var(--font-size-xl);
+                    }
+
+                    h1 {
+                        font-size: clamp(1.5rem, 10vw, 2.5rem);
+                    }
+
+                    .card {
+                        padding: var(--space-md);
+                    }
+
+                    .contact-icon {
+                        width: 40px;
+                        height: 40px;
+                        font-size: 1.25rem;
+                    }
+
+                    .badge {
+                        padding: 0.4rem 0.75rem;
+                        font-size: 0.7rem;
+                    }
+
+                    .skill-item {
+                        font-size: var(--font-size-sm);
+                    }
                 }
             `}</style>
 
@@ -527,12 +682,36 @@ export default function Home() {
             <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
                 <div className="nav-container">
                     <a href="#" className="nav-logo">M.EA</a>
+                    
+                    {/* Desktop Menu */}
                     <ul className="nav-links">
                         <li><a href="#about" className={`nav-link ${activeSection === 'about' ? 'active' : ''}`}>À Propos</a></li>
                         <li><a href="#experience" className={`nav-link ${activeSection === 'experience' ? 'active' : ''}`}>Expérience</a></li>
                         <li><a href="#projects" className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`}>Projets</a></li>
                         <li><a href="#skills" className={`nav-link ${activeSection === 'skills' ? 'active' : ''}`}>Compétences</a></li>
                         <li><a href="#contact" className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`}>Contact</a></li>
+                    </ul>
+
+                    {/* Mobile Menu Button */}
+                    <button 
+                        className="mobile-menu-btn" 
+                        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                        aria-label="Menu"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+
+                {/* Mobile Menu */}
+                <div className={`mobile-nav ${mobileMenuOpen ? 'active' : ''}`}>
+                    <ul className="mobile-nav-links">
+                        <li><a href="#about" className={`nav-link ${activeSection === 'about' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>À Propos</a></li>
+                        <li><a href="#experience" className={`nav-link ${activeSection === 'experience' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Expérience</a></li>
+                        <li><a href="#projects" className={`nav-link ${activeSection === 'projects' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Projets</a></li>
+                        <li><a href="#skills" className={`nav-link ${activeSection === 'skills' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Compétences</a></li>
+                        <li><a href="#contact" className={`nav-link ${activeSection === 'contact' ? 'active' : ''}`} onClick={() => setMobileMenuOpen(false)}>Contact</a></li>
                     </ul>
                 </div>
             </nav>
@@ -1039,12 +1218,11 @@ export default function Home() {
                                         justifyContent: 'center',
                                         fontSize: '2.5rem',
                                         margin: '0 auto var(--space-lg)',
-                                        boxShadow: `0 0 30px ${category.color.includes('3b82f6') ? 'rgba(59, 130, 246, 0.3)' : 
-                                                     category.color.includes('10b981') ? 'rgba(16, 185, 129, 0.3)' : 
-                                                     category.color.includes('22d3ee') ? 'rgba(34, 211, 238, 0.3)' :
-                                                     category.color.includes('f472b6') ? 'rgba(244, 114, 182, 0.3)' :
-                                                     category.color.includes('f59e0b') ? 'rgba(245, 158, 11, 0.3)' :
-                                                     'rgba(139, 92, 246, 0.3)'}`
+                                        boxShadow: `0 0 30px ${category.badgeColor === 'emerald' ? 'rgba(16, 185, 129, 0.3)' : 
+                                                     category.badgeColor === 'cyan' ? 'rgba(34, 211, 238, 0.3)' :
+                                                     category.badgeColor === 'pink' ? 'rgba(244, 114, 182, 0.3)' :
+                                                     category.badgeColor === 'orange' ? 'rgba(245, 158, 11, 0.3)' :
+                                                     'rgba(59, 130, 246, 0.3)'}`
                                     }}>{category.icon}</div>
                                     <h3 style={{ 
                                         marginBottom: 'var(--space-md)', 
@@ -1076,123 +1254,6 @@ export default function Home() {
                                     </div>
                                 </div>
                             ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Education Section */}
-                <section id="education" style={{ position: 'relative' }}>
-                    <div className="bg-glow" style={{
-                        width: '400px',
-                        height: '400px',
-                        background: 'radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%)',
-                        position: 'absolute',
-                        top: '50%',
-                        left: '-100px',
-                        transform: 'translateY(-50%)',
-                        filter: 'blur(80px)'
-                    }} />
-
-                    <div className="container">
-                        <div className="section-header">
-                            <span className="section-label">Éducation</span>
-                            <h2 className="section-title">
-                                Formation <span className="section-title-gradient">Académique</span>
-                            </h2>
-                        </div>
-
-                        <div className="timeline" style={{ maxWidth: '800px', margin: '0 auto' }}>
-                            <div className="timeline-item">
-                                <div className="card">
-                                    <div style={{
-                                        display: 'flex',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'start',
-                                        marginBottom: 'var(--space-md)',
-                                        flexWrap: 'wrap',
-                                        gap: 'var(--space-md)'
-                                    }}>
-                                        <div>
-                                            <div style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                gap: 'var(--space-sm)',
-                                                marginBottom: 'var(--space-sm)'
-                                            }}>
-                                                <div style={{
-                                                    width: '50px',
-                                                    height: '50px',
-                                                    background: 'linear-gradient(135deg, #7c3aed, #3b82f6)',
-                                                    borderRadius: 'var(--radius-md)',
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    fontSize: '1.5rem'
-                                                }}>🎓</div>
-                                                <div>
-                                                    <h3 style={{ color: 'var(--color-primary-light)', marginBottom: '2px', fontSize: 'var(--font-size-xl)' }}>
-                                                        Licence en Ingénierie des Systèmes Informatiques
-                                                    </h3>
-                                                    <p style={{ fontSize: 'var(--font-size-base)', fontWeight: 600, color: 'var(--color-accent-cyan)' }}>
-                                                        Spécialisé en Internet des Objets (IoT)
-                                                    </p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <span className="badge">📅 2022 - 2025</span>
-                                    </div>
-                                    <p style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-text-secondary)' }}>
-                                        Institut Supérieur d'Informatique et des Technologies de Communication (ISITCOM)
-                                    </p>
-                                    <p style={{ color: 'var(--color-text-muted)', marginTop: 'var(--space-xs)' }}>
-                                        📍 Hammam Sousse
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div className="timeline-item">
-                                <div className="card">
-                                    <div style={{
-                                        display: 'flex',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'start',
-                                        marginBottom: 'var(--space-md)',
-                                        flexWrap: 'wrap',
-                                        gap: 'var(--space-md)'
-                                    }}>
-                                        <div>
-                                            <div style={{
-                                                display: 'inline-flex',
-                                                alignItems: 'center',
-                                                gap: 'var(--space-sm)',
-                                                marginBottom: 'var(--space-sm)'
-                                            }}>
-                                                <div style={{
-                                                    width: '50px',
-                                                    height: '50px',
-                                                    background: 'linear-gradient(135deg, #10b981, #22d3ee)',
-                                                    borderRadius: 'var(--radius-md)',
-                                                    display: 'flex',
-                                                    alignItems: 'center',
-                                                    justifyContent: 'center',
-                                                    fontSize: '1.5rem'
-                                                }}>📐</div>
-                                                <h3 style={{ color: 'var(--color-accent-emerald)', fontSize: 'var(--font-size-xl)' }}>
-                                                    Baccalauréat en Mathématiques
-                                                </h3>
-                                            </div>
-                                        </div>
-                                        <span className="badge" style={{
-                                            background: 'rgba(16, 185, 129, 0.15)',
-                                            borderColor: 'rgba(16, 185, 129, 0.3)',
-                                            color: 'var(--color-accent-emerald)'
-                                        }}>📅 2022</span>
-                                    </div>
-                                    <p style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-text-secondary)' }}>
-                                        Lycée Zaouiet, Ksiba et Thrayet
-                                    </p>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </section>
@@ -1277,6 +1338,7 @@ export default function Home() {
                             color: 'var(--color-text-muted)',
                             fontSize: 'var(--font-size-sm)'
                         }}>
+                            © 2024 Mehdi El Abed. Tous droits réservés.
                         </p>
                     </div>
                 </footer>
