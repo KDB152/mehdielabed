@@ -16,6 +16,11 @@ const formation = [
     titre: 'Licence en Ingénierie des Systèmes Informatiques',
     detail: 'Spécialité Internet des Objets — ISITCom Hammam Sousse',
   },
+  {
+    annees: '2022',
+    titre: 'Baccalauréat, section Mathématiques',
+    detail: 'Lycée Zaouia Ksibet et Thrayet',
+  },
 ];
 
 const projets = [
