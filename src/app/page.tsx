@@ -25,26 +25,26 @@ const formation = [
 
 const projets = [
   {
-    titre: "Détection d'incendies",
-    tag: 'IoT · mobile',
-    logo: '/images/fire_logo.png',
-    couleur: 'rouge',
-    points: [
-      'Capteurs reliés à une application mobile qui signale un départ de feu',
-      'Alerte envoyée en temps réel au téléphone',
-      'Vous pouvez en simuler un en haut de la page',
-    ],
-  },
-  {
     titre: 'ChronoCarto',
     tag: 'web · full-stack',
     logo: '/images/chrono_carto_logo.png',
     couleur: 'vert',
     lien: 'https://www.chronocarto.tn',
     points: [
-      'Plateforme pour gérer les cours d’un établissement',
-      'Planning et messagerie entre enseignants et étudiants',
-      'Quiz en ligne et suivi de la progression',
+      'Plateforme éducative en ligne pour gérer les cours',
+      'Planification des cours et messagerie entre enseignants et étudiants',
+      'Quiz en ligne avec suivi de la progression de chaque étudiant',
+    ],
+  },
+  {
+    titre: "Détection d'incendie",
+    tag: 'IoT · mobile',
+    logo: '/images/fire_logo.png',
+    couleur: 'rouge',
+    points: [
+      'Système qui relie des capteurs à une application mobile',
+      'Détection d’un départ de feu et alerte envoyée en temps réel sur le téléphone',
+      'Vous pouvez en simuler un en haut de la page',
     ],
   },
 ];
@@ -55,7 +55,8 @@ const competences = [
   { domaine: 'Web', liste: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js', 'PHP'] },
   { domaine: 'Données', liste: ['SQL', 'MySQL'] },
   { domaine: 'Fonctionnel', liste: ['OCaml'] },
-  { domaine: 'Langues', liste: ['arabe', 'français', 'anglais', 'espagnol'] },
+  { domaine: 'Outils', liste: ['Git', 'GitHub', 'Vercel', 'Word', 'Excel', 'PowerPoint'] },
+  { domaine: 'Langues', liste: ['arabe (maternelle)', 'français', 'anglais', 'espagnol'] },
 ];
 
 const bandeau = competences.flatMap((c) => c.liste).filter((s) => s.length > 2);
@@ -95,6 +96,7 @@ export default function Home() {
             <p className="contact">
               <a href={`mailto:${email}`}>{email}</a>
               <a href="https://github.com/KDB152">github/KDB152</a>
+              <a href="tel:+21622900603">+216 22 900 603</a>
             </p>
           </div>
           <Capteurs />
@@ -113,12 +115,15 @@ export default function Home() {
         <section className="revele">
           <Titre num="01">À propos</Titre>
           <p className="texte">
-            Après une licence en ingénierie des systèmes informatiques (spécialité IoT) à
-            l’ISITCom Hammam Sousse, je fais maintenant un master de recherche sur les
-            systèmes pervasifs intelligents. J’aime les projets où il faut tout faire :
-            brancher les capteurs, programmer la carte, puis construire l’application qui
-            utilise les données. Je m’intéresse surtout aux systèmes sensibles au contexte
-            et à l’intelligence embarquée.
+            Étudiant en master de recherche, formé à l’Internet des Objets. Je construis
+            des systèmes complets : les capteurs et microcontrôleurs d’un côté, les
+            applications mobiles et web de l’autre. J’ai mis en ligne une plateforme web
+            éducative (ChronoCarto) et conçu un système IoT d’alerte incendie.
+          </p>
+          <p className="texte">
+            Je cherche un <strong>stage de recherche</strong> ou un <strong>sujet de
+            mémoire</strong> sur les systèmes sensibles au contexte, les réseaux de capteurs
+            ou l’IA embarquée.
           </p>
         </section>
 
@@ -166,7 +171,7 @@ export default function Home() {
                 <h3>Stage technique — La Poste Tunisienne</h3>
                 <p>Ksibet Sousse, juillet à septembre (3 mois)</p>
                 <ul>
-                  <li>Étude du système d’information et de la structure de la base de données</li>
+                  <li>Analyse du système d’information et de la structure de la base de données</li>
                   <li>Participation aux opérations du service caisse</li>
                 </ul>
               </div>
@@ -190,8 +195,13 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="revele">
+          <Titre num="06">En dehors du code</Titre>
+          <p className="texte">Football et jeux vidéo.</p>
+        </section>
+
         <footer className="revele">
-          <p className="petit">Un projet, un stage, une question ?</p>
+          <p className="petit">Un stage, un sujet de mémoire, une question ?</p>
           <a className="gros-lien" href={`mailto:${email}`}>
             Écrivez-moi <span>→</span>
           </a>
