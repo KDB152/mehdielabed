@@ -11,7 +11,7 @@ export default function Reseau() {
     const canvas = ref.current!;
     const ctx = canvas.getContext('2d')!;
     const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let w = 0, h = 0, raf = 0;
+    let w = 0, h = 0, raf = 0, visible = true;
     const souris = { x: -999, y: -999 };
     let points: { x: number; y: number; vx: number; vy: number }[] = [];
 
@@ -79,7 +79,7 @@ export default function Reseau() {
         ctx.arc(souris.x, souris.y, 5, 0, Math.PI * 2);
         ctx.fill();
       }
-      raf = requestAnimationFrame(dessiner);
+      raf = visible ? requestAnimationFrame(dessiner) : 0;
     }
 
     function bouge(e: PointerEvent) {
@@ -93,11 +93,18 @@ export default function Reseau() {
 
     taille();
     dessiner();
+    // Pas de calcul quand l'en-tête est sorti de l'écran.
+    const obs = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) dessiner();
+    });
+    obs.observe(canvas);
     window.addEventListener('resize', taille);
     canvas.parentElement!.addEventListener('pointermove', bouge);
     canvas.parentElement!.addEventListener('pointerleave', sort);
     return () => {
       cancelAnimationFrame(raf);
+      obs.disconnect();
       window.removeEventListener('resize', taille);
       canvas.parentElement?.removeEventListener('pointermove', bouge);
       canvas.parentElement?.removeEventListener('pointerleave', sort);

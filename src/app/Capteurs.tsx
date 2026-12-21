@@ -24,20 +24,20 @@ export default function Capteurs() {
 
   const temp = feu ? (58 + (t % 5) * 3.1).toFixed(1) : bruit(24, 0.6, 1);
   const hum = feu ? '22.4' : bruit(61, 1.5, 2);
-  const fumee = feu ? '870' : bruit(112, 6, 3).split('.')[0];
+  const co2 = feu ? '1850' : bruit(430, 8, 3).split('.')[0];
 
   return (
-    <div className={`capteurs ${feu ? 'alerte' : ''}`}>
+    <div id="simulation" className={`capteurs ${feu ? 'alerte' : ''}`}>
       <div className="capteurs-tete">
         <span className="voyant" /> capteurs.log
       </div>
       <dl>
         <div><dt>température</dt><dd>{temp} °C</dd></div>
         <div><dt>humidité</dt><dd>{hum} %</dd></div>
-        <div><dt>fumée</dt><dd>{fumee} ppm</dd></div>
+        <div><dt>CO₂</dt><dd>{co2} ppm</dd></div>
         <div><dt>flamme</dt><dd>{feu ? 'DÉTECTÉE' : 'non'}</dd></div>
       </dl>
-      <button onClick={() => setFeu(true)} disabled={feu}>
+      <button type="button" onClick={() => setFeu(true)} disabled={feu}>
         {feu ? '⚠ alerte envoyée au téléphone' : 'simuler un départ de feu'}
       </button>
     </div>
